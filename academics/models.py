@@ -34,6 +34,8 @@ class Subject(models.Model):
 
     class Meta:
         ordering = ["name"]
+        verbose_name = "Subject"
+        verbose_name_plural = "Subjects"
 
     def __str__(self):
         return self.name
