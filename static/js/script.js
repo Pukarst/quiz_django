@@ -1,0 +1,1 @@
+console.log("Online Quiz System Loaded Successfully.");
