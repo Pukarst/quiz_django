@@ -1,10 +1,12 @@
 from django.contrib import messages
+from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, redirect, render
 
 from .forms import SubjectForm
 from .models import Subject
 
 
+@login_required
 def subject_list(request):
     """
     Display all subjects.
@@ -21,6 +23,7 @@ def subject_list(request):
     )
 
 
+@login_required
 def subject_create(request):
     """
     Create a new subject.
@@ -52,6 +55,7 @@ def subject_create(request):
     )
 
 
+@login_required
 def subject_update(request, pk):
     """
     Update an existing subject.
@@ -60,7 +64,10 @@ def subject_update(request, pk):
     subject = get_object_or_404(Subject, pk=pk)
 
     if request.method == "POST":
-        form = SubjectForm(request.POST, instance=subject)
+        form = SubjectForm(
+            request.POST,
+            instance=subject,
+        )
 
         if form.is_valid():
             form.save()
@@ -85,12 +92,16 @@ def subject_update(request, pk):
     )
 
 
+@login_required
 def subject_delete(request, pk):
     """
     Delete a subject.
     """
 
-    subject = get_object_or_404(Subject, pk=pk)
+    subject = get_object_or_404(
+        Subject,
+        pk=pk,
+    )
 
     if request.method == "POST":
         subject.delete()
