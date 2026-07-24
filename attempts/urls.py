@@ -5,6 +5,7 @@ from . import views
 app_name = "attempts"
 
 urlpatterns = [
+
     path(
         "",
         views.quiz_list,
@@ -22,4 +23,11 @@ urlpatterns = [
         views.take_quiz,
         name="take_quiz",
     ),
+
+    path(
+        "result/<int:attempt_id>/",
+        views.quiz_result,
+        name="result",
+    ),
+
 ]

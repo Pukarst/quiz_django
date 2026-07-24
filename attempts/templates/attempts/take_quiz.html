@@ -11,66 +11,65 @@ Take Quiz
     <div class="card shadow">
 
         <div class="card-header">
-
             <h3>{{ attempt.quiz.title }}</h3>
-
         </div>
 
         <div class="card-body">
 
-            <h5>
+            <form method="post">
 
-                Subject:
+                {% csrf_token %}
 
-                {{ attempt.quiz.subject.name }}
+                {% for question in questions %}
 
-            </h5>
+                <div class="mb-5">
 
-            <hr>
+                    <h5>
 
-            {% for question in questions %}
+                        {{ forloop.counter }}.
 
-            <div class="mb-5">
+                        {{ question.question_text }}
 
-                <h5>
+                    </h5>
 
-                    {{ forloop.counter }}.
+                    {% for choice in question.choices.all %}
 
-                    {{ question.question_text }}
+                    <div class="form-check">
 
-                </h5>
+                        <input
+                            class="form-check-input"
+                            type="radio"
+                            name="question_{{ question.id }}"
+                            value="{{ choice.id }}"
+                            id="choice{{ choice.id }}"
+                        >
 
-                {% for choice in question.choices.all %}
+                        <label
+                            class="form-check-label"
+                            for="choice{{ choice.id }}"
+                        >
 
-                <div class="form-check">
+                            {{ choice.choice_text }}
 
-                    <input
-                        class="form-check-input"
-                        type="radio"
-                        disabled
-                    >
+                        </label>
 
-                    <label class="form-check-label">
+                    </div>
 
-                        {{ choice.choice_text }}
-
-                    </label>
+                    {% endfor %}
 
                 </div>
 
                 {% endfor %}
 
-            </div>
+                <button
+                    class="btn btn-success"
+                    type="submit">
 
-            {% empty %}
+                    Submit Quiz
 
-            <div class="alert alert-warning">
+                </button>
 
-                No questions found for this quiz.
-
-            </div>
-
-            {% endfor %}
+            </form>
 
         </div>
 
