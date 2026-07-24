@@ -1,21 +1,19 @@
 # Virtual Environment
 venv/
 
-# Python cache
+# Python
 __pycache__/
 *.py[cod]
 *$py.class
 
-# Database
+# Django
 db.sqlite3
-
-# Media
 media/
 
 # Static collected files
 staticfiles/
 
-# Environment variables
+# Environment
 .env
 
 # VS Code
@@ -24,10 +22,5 @@ staticfiles/
 # macOS
 .DS_Store
 
-# Logs
-*.log
-
-# Pytest
-.pytest_cache/
-
-*.sqlite3-journal
+# Windows
+Thumbs.db
