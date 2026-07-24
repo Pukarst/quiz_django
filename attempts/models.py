@@ -73,11 +73,12 @@ class StudentAnswer(models.Model):
     )
 
     selected_choice = models.ForeignKey(
-        Choice,
-        on_delete=models.SET_NULL,
-        null=True,
-        blank=True,
-    )
+    Choice,
+    on_delete=models.SET_NULL,
+    null=True,
+    blank=True,
+    related_name="student_answers",
+)
 
     is_correct = models.BooleanField(
         default=False,
