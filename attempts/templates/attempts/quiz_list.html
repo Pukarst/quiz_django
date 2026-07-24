@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}
+Available Quizzes
+{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <h2>Available Quizzes</h2>
+
+</div>
+
+{% if quizzes %}
+
+<div class="row">
+
+    {% for quiz in quizzes %}
+
+    <div class="col-md-6 mb-4">
+
+        <div class="card shadow-sm">
+
+            <div class="card-body">
+
+                <h4>{{ quiz.title }}</h4>
+
+                <p>
+                    <strong>Subject:</strong>
+                    {{ quiz.subject.name }}
+                </p>
+
+                <p>
+                    <strong>Description:</strong>
+                    {{ quiz.description }}
+                </p>
+
+                <p>
+                    <strong>Duration:</strong>
+                    {{ quiz.duration }} Minutes
+                </p>
+
+                <a
+                    href="#"
+                    class="btn btn-success">
+
+                    Start Quiz
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% else %}
+
+<div class="alert alert-info">
+
+    No quizzes available.
+
+</div>
+
+{% endif %}
+
+{% endblock %}
