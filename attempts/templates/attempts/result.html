@@ -6,105 +6,166 @@ Quiz Result
 
 {% block content %}
 
-<div class="container">
+<div class="container mt-5">
 
     <div class="card shadow">
 
-        <div class="card-header bg-success text-white">
+        <div class="card-header bg-primary text-white">
 
-            <h3>Quiz Result</h3>
+            <h2 class="mb-0">
+                Quiz Result
+            </h2>
 
         </div>
 
         <div class="card-body">
 
-            <h2>
-
+            <h3>
                 {{ attempt.quiz.title }}
+            </h3>
 
-            </h2>
+            <hr>
+
+            <div class="row">
+
+                <div class="col-md-6">
+
+                    <p>
+                        <strong>Score:</strong>
+                        {{ attempt.score }}
+                    </p>
+
+                    <p>
+                        <strong>Percentage:</strong>
+                        {{ attempt.percentage }}%
+                    </p>
+
+                    <p>
+                        <strong>Total Questions:</strong>
+                        {{ total_questions }}
+                    </p>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <p>
+                        <strong>Correct Answers:</strong>
+                        {{ correct_answers }}
+                    </p>
+
+                    <p>
+                        <strong>Wrong Answers:</strong>
+                        {{ wrong_answers }}
+                    </p>
+
+                    <p>
+                        <strong>Status:</strong>
+
+                        {% if passed %}
+
+                        <span class="badge bg-success">
+                            PASSED
+                        </span>
+
+                        {% else %}
+
+                        <span class="badge bg-danger">
+                            FAILED
+                        </span>
+
+                        {% endif %}
+
+                    </p>
+
+                </div>
+
+            </div>
 
             <hr>
 
             <h4>
-
-                Score:
-                {{ attempt.score }}
-
+                Answer Summary
             </h4>
 
-            <h4>
+            {% for answer in answers %}
 
-                Percentage:
-                {{ attempt.percentage|floatformat:2 }}%
+            <div class="card mb-3">
 
-            </h4>
+                <div class="card-body">
 
-            <hr>
+                    <h5>
 
-            <table class="table table-bordered">
+                        Question {{ forloop.counter }}
 
-                <thead>
+                    </h5>
 
-                    <tr>
+                    <p>
 
-                        <th>Question</th>
+                        {{ answer.question.question_text }}
 
-                        <th>Your Answer</th>
+                    </p>
 
-                        <th>Correct</th>
+                    <p>
 
-                        <th>Marks</th>
+                        <strong>Your Answer:</strong>
 
-                    </tr>
-
-                </thead>
-
-                <tbody>
-
-                {% for answer in answers %}
-
-                    <tr>
-
-                        <td>
-
-                            {{ answer.question.question_text }}
-
-                        </td>
-
-                        <td>
+                        {% if answer.selected_choice %}
 
                             {{ answer.selected_choice.choice_text }}
 
-                        </td>
+                        {% else %}
 
-                        <td>
+                            Not Answered
 
-                            {% if answer.is_correct %}
+                        {% endif %}
 
-                                ✅
+                    </p>
 
-                            {% else %}
+                    {% if answer.is_correct %}
 
-                                ❌
+                        <span class="badge bg-success">
 
-                            {% endif %}
+                            Correct
 
-                        </td>
+                        </span>
 
-                        <td>
+                    {% else %}
 
-                            {{ answer.marks_obtained }}
+                        <span class="badge bg-danger">
 
-                        </td>
+                            Incorrect
 
-                    </tr>
+                        </span>
 
-                {% endfor %}
+                    {% endif %}
 
-                </tbody>
+                </div>
 
-            </table>
+            </div>
+
+            {% empty %}
+
+            <div class="alert alert-warning">
+
+                No answers found.
+
+            </div>
+
+            {% endfor %}
+
+            <div class="mt-4">
+
+                <a
+                    href="{% url 'attempts:quiz_list' %}"
+                    class="btn btn-primary"
+                >
+
+                    Back to Quizzes
+
+                </a>
+
+            </div>
 
         </div>
 

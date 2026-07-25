@@ -6,12 +6,20 @@ Take Quiz
 
 {% block content %}
 
-<div class="container">
+<div class="container mt-5">
 
     <div class="card shadow">
 
         <div class="card-header">
-            <h3>{{ attempt.quiz.title }}</h3>
+
+            <h2 class="mb-0">
+                {{ attempt.quiz.title }}
+            </h2>
+
+            <p class="text-muted mb-0">
+                {{ attempt.quiz.description }}
+            </p>
+
         </div>
 
         <div class="card-body">
@@ -26,11 +34,15 @@ Take Quiz
 
                     <h5>
 
-                        {{ forloop.counter }}.
+                        Question {{ forloop.counter }}
+
+                    </h5>
+
+                    <p class="fw-bold">
 
                         {{ question.question_text }}
 
-                    </h5>
+                    </p>
 
                     {% for choice in question.choices.all %}
 
@@ -40,8 +52,8 @@ Take Quiz
                             class="form-check-input"
                             type="radio"
                             name="question_{{ question.id }}"
-                            value="{{ choice.id }}"
                             id="choice{{ choice.id }}"
+                            value="{{ choice.id }}"
                         >
 
                         <label
@@ -59,15 +71,34 @@ Take Quiz
 
                 </div>
 
+                <hr>
+
+                {% empty %}
+
+                <div class="alert alert-warning">
+
+                    No questions found for this quiz.
+
+                </div>
+
                 {% endfor %}
 
-                <button
-                    class="btn btn-success"
-                    type="submit">
+                {% if questions %}
 
-                    Submit Quiz
+                <div class="text-end">
 
-                </button>
+                    <button
+                        type="submit"
+                        class="btn btn-primary btn-lg"
+                    >
+
+                        Submit Quiz
+
+                    </button>
+
+                </div>
+
+                {% endif %}
 
             </form>
 
