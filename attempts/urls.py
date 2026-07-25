@@ -1,10 +1,17 @@
 from django.urls import path
 
+from . import dashboard_views
 from . import views
 
 app_name = "attempts"
 
 urlpatterns = [
+
+    path(
+        "dashboard/",
+        dashboard_views.student_dashboard,
+        name="dashboard",
+    ),
 
     path(
         "",
