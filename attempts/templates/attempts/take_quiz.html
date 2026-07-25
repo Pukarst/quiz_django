@@ -8,6 +8,19 @@ Take Quiz
 
 <div class="container mt-5">
 
+    <!-- Timer -->
+    <div class="alert alert-warning d-flex justify-content-between align-items-center shadow-sm">
+
+        <strong>
+            ⏱ Time Remaining
+        </strong>
+
+        <h4 id="timer" class="mb-0 text-danger fw-bold">
+            00:00
+        </h4>
+
+    </div>
+
     <div class="card shadow">
 
         <div class="card-header">
@@ -20,11 +33,16 @@ Take Quiz
                 {{ attempt.quiz.description }}
             </p>
 
+            <small class="text-muted">
+                Duration:
+                <strong>{{ duration }} minute{{ duration|pluralize }}</strong>
+            </small>
+
         </div>
 
         <div class="card-body">
 
-            <form method="post">
+            <form method="post" id="quizForm">
 
                 {% csrf_token %}
 
@@ -33,15 +51,11 @@ Take Quiz
                 <div class="mb-5">
 
                     <h5>
-
                         Question {{ forloop.counter }}
-
                     </h5>
 
                     <p class="fw-bold">
-
                         {{ question.question_text }}
-
                     </p>
 
                     {% for choice in question.choices.all %}
@@ -60,9 +74,7 @@ Take Quiz
                             class="form-check-label"
                             for="choice{{ choice.id }}"
                         >
-
                             {{ choice.choice_text }}
-
                         </label>
 
                     </div>
@@ -76,9 +88,7 @@ Take Quiz
                 {% empty %}
 
                 <div class="alert alert-warning">
-
                     No questions found for this quiz.
-
                 </div>
 
                 {% endfor %}
@@ -91,9 +101,7 @@ Take Quiz
                         type="submit"
                         class="btn btn-primary btn-lg"
                     >
-
                         Submit Quiz
-
                     </button>
 
                 </div>
@@ -107,5 +115,43 @@ Take Quiz
     </div>
 
 </div>
+
+<script>
+
+let totalSeconds = {{ remaining_seconds }};
+
+const timer = document.getElementById("timer");
+
+const form = document.getElementById("quizForm");
+
+function updateTimer() {
+
+    const minutes = Math.floor(totalSeconds / 60);
+
+    const seconds = totalSeconds % 60;
+
+    timer.textContent =
+        String(minutes).padStart(2, "0") +
+        ":" +
+        String(seconds).padStart(2, "0");
+
+    if (totalSeconds <= 0) {
+
+        alert("Time is up! Your quiz will now be submitted.");
+
+        form.submit();
+
+        return;
+    }
+
+    totalSeconds--;
+
+}
+
+updateTimer();
+
+setInterval(updateTimer, 1000);
+
+</script>
 
 {% endblock %}
