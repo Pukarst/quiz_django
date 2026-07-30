@@ -2,96 +2,156 @@
 
 {% block content %}
 
-<div class="container-fluid">
+<style>
+
+    .sidebar {
+        min-height: 100vh;
+        background: linear-gradient(180deg, #111827 0%, #1f2937 100%);
+    }
+
+    .sidebar .brand {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: white;
+        text-decoration: none;
+    }
+
+    .sidebar .menu-link {
+        display: block;
+        color: #d1d5db;
+        text-decoration: none;
+        padding: 12px 16px;
+        border-radius: 10px;
+        margin-bottom: 6px;
+        transition: all 0.2s ease;
+    }
+
+    .sidebar .menu-link:hover {
+        background-color: rgba(255, 255, 255, 0.08);
+        color: white;
+        transform: translateX(3px);
+    }
+
+    .sidebar .menu-link.active {
+        background-color: #2563eb;
+        color: white;
+        font-weight: 600;
+    }
+
+    .content-area {
+        background-color: #f8fafc;
+        min-height: 100vh;
+    }
+
+</style>
+
+<div class="container-fluid px-0">
 
 ```
-<div class="row">
+<div class="row g-0">
 
     <!-- Sidebar -->
-    <div class="col-md-3 col-lg-2 bg-dark text-white min-vh-100 p-3">
+    <div class="col-md-3 col-lg-2 sidebar p-3">
 
-        <h4 class="text-center mb-4">
-            🎓 Quiz System
-        </h4>
-
-        <div class="list-group list-group-flush">
+        <div class="mb-4 text-center">
 
             <a href="{% url 'dashboard:home' %}"
-               class="list-group-item list-group-item-action bg-dark text-white border-secondary">
+               class="brand">
 
-                🏠 Home
-
-            </a>
-
-            <a href="{% url 'dashboard:teacher_dashboard' %}"
-               class="list-group-item list-group-item-action bg-dark text-white border-secondary">
-
-                👨‍🏫 Teacher Dashboard
-
-            </a>
-
-            <a href="{% url 'dashboard:student_dashboard' %}"
-               class="list-group-item list-group-item-action bg-dark text-white border-secondary">
-
-                👨‍🎓 Student Dashboard
-
-            </a>
-
-            <a href="{% url 'academics:subject_list' %}"
-               class="list-group-item list-group-item-action bg-dark text-white border-secondary">
-
-                📚 Subjects
-
-            </a>
-
-            <a href="{% url 'quizzes:list' %}"
-               class="list-group-item list-group-item-action bg-dark text-white border-secondary">
-
-                📝 Quizzes
-
-            </a>
-
-            <a href="{% url 'questions:list' %}"
-               class="list-group-item list-group-item-action bg-dark text-white border-secondary">
-
-                ❓ Questions
-
-            </a>
-
-            <a href="{% url 'attempts:quiz_list' %}"
-               class="list-group-item list-group-item-action bg-dark text-white border-secondary">
-
-                ⏱️ Attempts
-
-            </a>
-
-            <a href="{% url 'reports:dashboard' %}"
-               class="list-group-item list-group-item-action bg-dark text-white border-secondary">
-
-                📊 Reports
-
-            </a>
-
-            <a href="{% url 'reports:leaderboard' %}"
-               class="list-group-item list-group-item-action bg-dark text-white border-secondary">
-
-                🏆 Leaderboard
-
-            </a>
-
-            <a href="{% url 'accounts:logout' %}"
-               class="list-group-item list-group-item-action bg-dark text-white border-secondary mt-4">
-
-                🚪 Logout
+                🎓 Quiz System
 
             </a>
 
         </div>
 
+
+        <a href="{% url 'dashboard:home' %}"
+           class="menu-link {% if request.path == '/' %}active{% endif %}">
+
+            🏠 Home
+
+        </a>
+
+
+        <a href="{% url 'dashboard:teacher_dashboard' %}"
+           class="menu-link {% if request.path == '/teacher/' %}active{% endif %}">
+
+            👨‍🏫 Teacher Dashboard
+
+        </a>
+
+
+        <a href="{% url 'dashboard:student_dashboard' %}"
+           class="menu-link {% if request.path == '/student/' %}active{% endif %}">
+
+            👨‍🎓 Student Dashboard
+
+        </a>
+
+
+        <a href="{% url 'academics:subject_list' %}"
+           class="menu-link {% if '/subjects/' in request.path %}active{% endif %}">
+
+            📚 Subjects
+
+        </a>
+
+
+        <a href="{% url 'quizzes:list' %}"
+           class="menu-link {% if '/quizzes/' in request.path %}active{% endif %}">
+
+            📝 Quizzes
+
+        </a>
+
+
+        <a href="{% url 'questions:list' %}"
+           class="menu-link {% if '/questions/' in request.path %}active{% endif %}">
+
+            ❓ Questions
+
+        </a>
+
+
+        <a href="{% url 'attempts:quiz_list' %}"
+           class="menu-link {% if '/attempts/' in request.path %}active{% endif %}">
+
+            ⏱️ Attempts
+
+        </a>
+
+
+        <a href="{% url 'reports:dashboard' %}"
+           class="menu-link {% if '/reports/' in request.path %}active{% endif %}">
+
+            📊 Reports
+
+        </a>
+
+
+        <a href="{% url 'reports:leaderboard' %}"
+           class="menu-link {% if 'leaderboard' in request.path %}active{% endif %}">
+
+            🏆 Leaderboard
+
+        </a>
+
+
+        <hr class="text-secondary my-4">
+
+
+        <a href="{% url 'accounts:logout' %}"
+           class="menu-link text-danger">
+
+            🚪 Logout
+
+        </a>
+
     </div>
 
+
     <!-- Main Content -->
-    <div class="col-md-9 col-lg-10 p-4 bg-light">
+    <div class="col-md-9 col-lg-10 content-area p-4">
 
         {% block dashboard_content %}
         {% endblock %}
