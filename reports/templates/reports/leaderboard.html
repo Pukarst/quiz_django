@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}
+Leaderboard
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+```
+<h2 class="mb-4">🏆 Leaderboard</h2>
+
+{% if leaderboard_data %}
+
+<table class="table table-bordered table-hover">
+
+    <thead class="table-dark">
+        <tr>
+            <th>Rank</th>
+            <th>Student</th>
+            <th>Quiz</th>
+            <th>Score</th>
+            <th>Percentage</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        {% for attempt in leaderboard_data %}
+
+        <tr>
+
+            <td>#{{ forloop.counter }}</td>
+
+            <td>{{ attempt.student.username }}</td>
+
+            <td>{{ attempt.quiz.title }}</td>
+
+            <td>{{ attempt.score }}</td>
+
+            <td>{{ attempt.percentage }}%</td>
+
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+{% else %}
+
+<div class="alert alert-info">
+    No completed quiz attempts yet.
+</div>
+
+{% endif %}
+```
+
+</div>
+
+{% endblock %}
