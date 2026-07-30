@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+
+{% block title %}
+Manage Choices
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+```
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+
+        <h2>Manage Choices</h2>
+
+        <p class="text-muted mb-0">
+
+            {{ question.question_text }}
+
+        </p>
+
+    </div>
+
+    <a href="{% url 'questions:choice_add' question.id %}"
+       class="btn btn-primary">
+
+        + Add Choice
+
+    </a>
+
+</div>
+
+{% if choices %}
+
+<div class="table-responsive">
+
+    <table class="table table-bordered table-hover align-middle">
+
+        <thead class="table-dark">
+
+            <tr>
+
+                <th>Choice Text</th>
+                <th width="150">Correct Answer</th>
+                <th width="200">Actions</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            {% for choice in choices %}
+
+            <tr>
+
+                <td>
+
+                    {{ choice.choice_text }}
+
+                </td>
+
+                <td>
+
+                    {% if choice.is_correct %}
+
+                        <span class="badge bg-success">
+
+                            Yes
+
+                        </span>
+
+                    {% else %}
+
+                        <span class="badge bg-secondary">
+
+                            No
+
+                        </span>
+
+                    {% endif %}
+
+                </td>
+
+                <td>
+
+                    <a href="{% url 'questions:choice_edit' choice.id %}"
+                       class="btn btn-sm btn-warning">
+
+                        Edit
+
+                    </a>
+
+                    <a href="{% url 'questions:choice_delete' choice.id %}"
+                       class="btn btn-sm btn-danger">
+
+                        Delete
+
+                    </a>
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% else %}
+
+<div class="alert alert-info">
+
+    No choices have been added yet.
+
+</div>
+
+{% endif %}
+
+<a href="{% url 'questions:list' %}"
+   class="btn btn-secondary mt-3">
+
+    ← Back to Questions
+
+</a>
+```
+
+</div>
+
+{% endblock %}

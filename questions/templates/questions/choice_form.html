@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}
+{{ title }}
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+```
+<div class="card shadow">
+
+    <div class="card-header">
+
+        <h3 class="mb-0">
+
+            {{ title }}
+
+        </h3>
+
+    </div>
+
+    <div class="card-body">
+
+        <p class="text-muted">
+
+            Question:
+
+            <strong>{{ question.question_text }}</strong>
+
+        </p>
+
+        <form method="post">
+
+            {% csrf_token %}
+
+            <div class="mb-3">
+
+                {{ form.choice_text.label_tag }}
+
+                {{ form.choice_text }}
+
+            </div>
+
+            <div class="form-check mb-4">
+
+                {{ form.is_correct }}
+
+                {{ form.is_correct.label_tag }}
+
+            </div>
+
+            <button type="submit"
+                    class="btn btn-primary">
+
+                Save Choice
+
+            </button>
+
+            <a href="{% url 'questions:choice_list' question.id %}"
+               class="btn btn-secondary">
+
+                Cancel
+
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+```
+
+</div>
+
+{% endblock %}
