@@ -6,133 +6,254 @@ Quiz Report
 
 {% block content %}
 
+<style>
+
+    @media print {
+
+        .no-print {
+            display: none !important;
+        }
+
+        body {
+            background: white !important;
+        }
+
+        .card {
+            border: 1px solid #ddd !important;
+            box-shadow: none !important;
+        }
+
+    }
+
+</style>
+
 <div class="container mt-5">
 
+```
+<div class="d-flex justify-content-between align-items-center mb-4 no-print">
 
-<h2 class="mb-4">
+    <div>
 
-    📋 {{ quiz.title }} Report
+        <h2 class="mb-1">
+            📋 {{ quiz.title }} Report
+        </h2>
 
-</h2>
+        <p class="text-muted mb-0">
+            Detailed performance analytics for this quiz
+        </p>
+
+    </div>
+
+    <div class="d-flex gap-2">
+
+        <a href="{% url 'reports:quiz_report_pdf' quiz.id %}"
+           class="btn btn-danger">
+
+            📄 Download PDF
+
+        </a>
+
+        <button onclick="window.print()"
+                class="btn btn-primary">
+
+            🖨️ Print Report
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- Print Header -->
+
+<div class="text-center mb-4 d-none d-print-block">
+
+    <h2>{{ quiz.title }} Report</h2>
+
+    <p>Generated from Online Quiz System</p>
+
+</div>
+
+
+<!-- Statistics Cards -->
 
 <div class="row g-4 mb-5">
 
     <div class="col-md-3">
-        <div class="card shadow text-center">
+        <div class="card shadow text-center h-100 border-0">
             <div class="card-body">
-                <h6>Attempts</h6>
-                <h3>{{ total_attempts }}</h3>
+                <h6 class="text-muted">Attempts</h6>
+                <h2 class="text-primary">{{ total_attempts }}</h2>
             </div>
         </div>
     </div>
 
     <div class="col-md-3">
-        <div class="card shadow text-center">
+        <div class="card shadow text-center h-100 border-0">
             <div class="card-body">
-                <h6>Average</h6>
-                <h3>{{ average_score }}</h3>
+                <h6 class="text-muted">Average</h6>
+                <h2 class="text-warning">{{ average_score }}</h2>
             </div>
         </div>
     </div>
 
     <div class="col-md-3">
-        <div class="card shadow text-center">
+        <div class="card shadow text-center h-100 border-0">
             <div class="card-body">
-                <h6>Highest</h6>
-                <h3 class="text-success">{{ highest_score }}</h3>
+                <h6 class="text-muted">Highest</h6>
+                <h2 class="text-success">{{ highest_score }}</h2>
             </div>
         </div>
     </div>
 
     <div class="col-md-3">
-        <div class="card shadow text-center">
+        <div class="card shadow text-center h-100 border-0">
             <div class="card-body">
-                <h6>Lowest</h6>
-                <h3 class="text-danger">{{ lowest_score }}</h3>
+                <h6 class="text-muted">Lowest</h6>
+                <h2 class="text-danger">{{ lowest_score }}</h2>
             </div>
         </div>
     </div>
 
 </div>
 
-<div class="card shadow">
 
-    <div class="card-header">
+<!-- Pass / Fail Summary -->
 
+<div class="row g-4 mb-5">
+
+    <div class="col-md-6">
+        <div class="card shadow border-0 text-center h-100">
+            <div class="card-body">
+                <h5 class="text-success">Passed Students</h5>
+                <h1 class="display-5 text-success">{{ pass_count }}</h1>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card shadow border-0 text-center h-100">
+            <div class="card-body">
+                <h5 class="text-danger">Failed Students</h5>
+                <h1 class="display-5 text-danger">{{ fail_count }}</h1>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+<!-- Student Results Table -->
+
+<div class="card shadow border-0">
+
+    <div class="card-header bg-white">
         <h4 class="mb-0">Student Results</h4>
-
     </div>
 
     <div class="card-body">
 
-        <table class="table table-bordered table-hover">
+        {% if attempts %}
 
-            <thead class="table-dark">
-                <tr>
-                    <th>Rank</th>
-                    <th>Student</th>
-                    <th>Score</th>
-                    <th>Percentage</th>
-                    <th>Status</th>
-                </tr>
-            </thead>
+        <div class="table-responsive">
 
-            <tbody>
+            <table class="table table-bordered table-hover align-middle">
 
-                {% for attempt in attempts %}
+                <thead class="table-dark">
+                    <tr>
+                        <th width="80">Rank</th>
+                        <th>Student</th>
+                        <th width="150">Score</th>
+                        <th width="150">Percentage</th>
+                        <th width="150">Status</th>
+                    </tr>
+                </thead>
 
-                <tr>
+                <tbody>
 
-                    <td>#{{ forloop.counter }}</td>
+                    {% for attempt in attempts %}
 
-                    <td>{{ attempt.student.username }}</td>
+                    <tr>
 
-                    <td>
-                        {{ attempt.score }} / {{ quiz.total_marks }}
-                    </td>
+                        <td>
 
-                    <td>{{ attempt.percentage }}%</td>
+                            {% if forloop.counter == 1 %}
+                                🥇
+                            {% elif forloop.counter == 2 %}
+                                🥈
+                            {% elif forloop.counter == 3 %}
+                                🥉
+                            {% else %}
+                                #{{ forloop.counter }}
+                            {% endif %}
 
-                    <td>
+                        </td>
 
-                        {% if attempt.score >= quiz.passing_marks %}
+                        <td>
+                            <strong>{{ attempt.student.username }}</strong>
+                        </td>
 
-                        <span class="badge bg-success">
-                            Passed
-                        </span>
+                        <td>
+                            {{ attempt.score }} / {{ quiz.total_marks }}
+                        </td>
 
-                        {% else %}
+                        <td>
+                            <strong>{{ attempt.percentage }}%</strong>
+                        </td>
 
-                        <span class="badge bg-danger">
-                            Failed
-                        </span>
+                        <td>
 
-                        {% endif %}
+                            {% if attempt.score >= quiz.passing_marks %}
 
-                    </td>
+                            <span class="badge bg-success">
+                                Passed
+                            </span>
 
-                </tr>
+                            {% else %}
 
-                {% empty %}
+                            <span class="badge bg-danger">
+                                Failed
+                            </span>
 
-                <tr>
+                            {% endif %}
 
-                    <td colspan="5" class="text-center text-muted">
-                        No attempts found.
-                    </td>
+                        </td>
 
-                </tr>
+                    </tr>
 
-                {% endfor %}
+                    {% endfor %}
 
-            </tbody>
+                </tbody>
 
-        </table>
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <div class="alert alert-info text-center mb-0">
+            No attempts found for this quiz.
+        </div>
+
+        {% endif %}
 
     </div>
 
 </div>
 
+
+<div class="mt-4 no-print">
+
+    <a href="{% url 'reports:dashboard' %}"
+       class="btn btn-secondary">
+
+        ← Back to Reports
+
+    </a>
+
+</div>
+```
 
 </div>
 
