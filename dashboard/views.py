@@ -8,6 +8,22 @@ from quizzes.models import Quiz
 from accounts.models import User
 
 
+# ========================================
+# Home / Landing Page
+# ========================================
+
+def home(request):
+    """
+    Public landing page
+    """
+
+    return render(request, "dashboard/home.html")
+
+
+# ========================================
+# Teacher Dashboard
+# ========================================
+
 @login_required
 def teacher_dashboard(request):
     """
@@ -64,5 +80,55 @@ def teacher_dashboard(request):
     return render(
         request,
         "dashboard/teacher_dashboard.html",
+        context,
+    )
+
+
+# ========================================
+# Student Dashboard
+# ========================================
+
+@login_required
+def student_dashboard(request):
+    """
+    Student Dashboard
+    """
+
+    attempts = (
+        Attempt.objects
+        .filter(student=request.user)
+        .select_related("quiz")
+        .order_by("-start_time")
+    )
+
+    total_attempts = attempts.count()
+
+    passed_count = sum(
+        1
+        for attempt in attempts
+        if attempt.score >= attempt.quiz.passing_marks
+    )
+
+    failed_count = total_attempts - passed_count
+
+    average_score = (
+        sum(attempt.score for attempt in attempts) / total_attempts
+        if total_attempts > 0
+        else 0
+    )
+
+    recent_attempts = attempts[:5]
+
+    context = {
+        "total_attempts": total_attempts,
+        "passed_count": passed_count,
+        "failed_count": failed_count,
+        "average_score": round(average_score, 2),
+        "recent_attempts": recent_attempts,
+    }
+
+    return render(
+        request,
+        "dashboard/student_dashboard.html",
         context,
     )
