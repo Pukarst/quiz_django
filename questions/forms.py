@@ -1,12 +1,16 @@
 from django import forms
-from django.forms import inlineformset_factory
 
-from .models import Choice, Question
+from .models import Question, Choice
 
 
 class QuestionForm(forms.ModelForm):
+    """
+    Form for creating and updating questions.
+    """
+
     class Meta:
         model = Question
+
         fields = [
             "quiz",
             "question_text",
@@ -16,37 +20,44 @@ class QuestionForm(forms.ModelForm):
         ]
 
         widgets = {
-            "quiz": forms.Select(
-                attrs={"class": "form-select"}
-            ),
             "question_text": forms.Textarea(
                 attrs={
                     "class": "form-control",
-                    "rows": 4,
+                    "rows": 3,
                     "placeholder": "Enter question",
                 }
             ),
+            "quiz": forms.Select(
+                attrs={
+                    "class": "form-select"
+                }
+            ),
             "question_type": forms.Select(
-                attrs={"class": "form-select"}
+                attrs={
+                    "class": "form-select"
+                }
             ),
             "marks": forms.NumberInput(
                 attrs={
-                    "class": "form-control",
-                    "min": 1,
+                    "class": "form-control"
                 }
             ),
             "order": forms.NumberInput(
                 attrs={
-                    "class": "form-control",
-                    "min": 1,
+                    "class": "form-control"
                 }
             ),
         }
 
 
 class ChoiceForm(forms.ModelForm):
+    """
+    Form for creating and updating choices.
+    """
+
     class Meta:
         model = Choice
+
         fields = [
             "choice_text",
             "is_correct",
@@ -56,23 +67,12 @@ class ChoiceForm(forms.ModelForm):
             "choice_text": forms.TextInput(
                 attrs={
                     "class": "form-control",
-                    "placeholder": "Enter choice",
+                    "placeholder": "Enter option text",
                 }
             ),
             "is_correct": forms.CheckboxInput(
                 attrs={
-                    "class": "form-check-input",
+                    "class": "form-check-input"
                 }
             ),
         }
-
-
-ChoiceFormSet = inlineformset_factory(
-    Question,
-    Choice,
-    form=ChoiceForm,
-    extra=4,
-    min_num=4,
-    validate_min=True,
-    can_delete=False,
-)

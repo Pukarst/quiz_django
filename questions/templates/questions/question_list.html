@@ -6,17 +6,17 @@ Questions
 
 {% block content %}
 
+<div class="container mt-5">
+
+```
 <div class="d-flex justify-content-between align-items-center mb-4">
 
     <h2>Questions</h2>
 
-    <a
-        href="{% url 'questions:add' %}"
-        class="btn btn-primary">
+    <a href="{% url 'questions:create' %}"
+       class="btn btn-primary">
 
-        <i class="bi bi-plus-circle"></i>
-
-        Add Question
+        + Add Question
 
     </a>
 
@@ -24,86 +24,110 @@ Questions
 
 {% if questions %}
 
-<table class="table table-bordered table-hover">
+<div class="table-responsive">
 
-    <thead class="table-dark">
+    <table class="table table-bordered table-hover align-middle">
 
-        <tr>
+        <thead class="table-dark">
 
-            <th>Question</th>
+            <tr>
 
-            <th>Quiz</th>
+                <th>#</th>
+                <th>Question</th>
+                <th>Quiz</th>
+                <th>Subject</th>
+                <th>Marks</th>
+                <th>Order</th>
+                <th width="250">Actions</th>
 
-            <th>Marks</th>
+            </tr>
 
-            <th>Order</th>
+        </thead>
 
-            <th width="180">
-                Actions
-            </th>
+        <tbody>
 
-        </tr>
+            {% for question in questions %}
 
-    </thead>
+            <tr>
 
-    <tbody>
+                <td>{{ forloop.counter }}</td>
 
-        {% for question in questions %}
+                <td>
 
-        <tr>
+                    {{ question.question_text|truncatechars:60 }}
 
-            <td>
-                {{ question.question_text|truncatechars:60 }}
-            </td>
+                </td>
 
-            <td>
-                {{ question.quiz.title }}
-            </td>
+                <td>
 
-            <td>
-                {{ question.marks }}
-            </td>
+                    {{ question.quiz.title }}
 
-            <td>
-                {{ question.order }}
-            </td>
+                </td>
 
-            <td>
+                <td>
 
-                <a
-                    href="{% url 'questions:edit' question.pk %}"
-                    class="btn btn-warning btn-sm">
+                    {{ question.quiz.subject.name }}
 
-                    Edit
+                </td>
 
-                </a>
+                <td>
 
-                <a
-                    href="{% url 'questions:delete' question.pk %}"
-                    class="btn btn-danger btn-sm">
+                    {{ question.marks }}
 
-                    Delete
+                </td>
 
-                </a>
+                <td>
 
-            </td>
+                    {{ question.order }}
 
-        </tr>
+                </td>
 
-        {% endfor %}
+                <td>
 
-    </tbody>
+                    <a href="{% url 'questions:choice_list' question.id %}"
+                       class="btn btn-sm btn-success">
 
-</table>
+                        Choices
+
+                    </a>
+
+                    <a href="{% url 'questions:edit' question.id %}"
+                       class="btn btn-sm btn-warning">
+
+                        Edit
+
+                    </a>
+
+                    <a href="{% url 'questions:delete' question.id %}"
+                       class="btn btn-sm btn-danger">
+
+                        Delete
+
+                    </a>
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
 
 {% else %}
 
 <div class="alert alert-info">
 
-    No Questions Found.
+    No questions have been added yet.
 
 </div>
 
 {% endif %}
+```
+
+</div>
 
 {% endblock %}

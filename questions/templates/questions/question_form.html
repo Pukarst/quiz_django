@@ -6,10 +6,19 @@
 
 {% block content %}
 
+<div class="container mt-5">
+
+```
 <div class="card shadow">
 
     <div class="card-header">
-        <h3>{{ title }}</h3>
+
+        <h3 class="mb-0">
+
+            {{ title }}
+
+        </h3>
+
     </div>
 
     <div class="card-body">
@@ -20,47 +29,30 @@
 
             {{ form.as_p }}
 
-            <hr>
+            <div class="mt-4">
 
-            <h4 class="mb-3">
-                Choices
-            </h4>
+                <button type="submit"
+                        class="btn btn-primary">
 
-            {{ formset.management_form }}
+                    Save Question
 
-            {% for choice_form in formset %}
+                </button>
 
-                <div class="card mb-3">
+                <a href="{% url 'questions:list' %}"
+                   class="btn btn-secondary">
 
-                    <div class="card-body">
+                    Cancel
 
-                        {{ choice_form.as_p }}
+                </a>
 
-                    </div>
-
-                </div>
-
-            {% endfor %}
-
-            <button
-                type="submit"
-                class="btn btn-success">
-
-                Save Question
-
-            </button>
-
-            <a
-                href="{% url 'questions:list' %}"
-                class="btn btn-secondary">
-
-                Cancel
-
-            </a>
+            </div>
 
         </form>
 
     </div>
+
+</div>
+```
 
 </div>
 
