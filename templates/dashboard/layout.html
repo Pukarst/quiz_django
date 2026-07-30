@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+```
+<div class="row">
+
+    <!-- Sidebar -->
+    <div class="col-md-3 col-lg-2 bg-dark text-white min-vh-100 p-3">
+
+        <h4 class="text-center mb-4">
+            🎓 Quiz System
+        </h4>
+
+        <div class="list-group list-group-flush">
+
+            <a href="{% url 'dashboard:home' %}"
+               class="list-group-item list-group-item-action bg-dark text-white border-secondary">
+
+                🏠 Home
+
+            </a>
+
+            <a href="{% url 'dashboard:teacher_dashboard' %}"
+               class="list-group-item list-group-item-action bg-dark text-white border-secondary">
+
+                👨‍🏫 Teacher Dashboard
+
+            </a>
+
+            <a href="{% url 'dashboard:student_dashboard' %}"
+               class="list-group-item list-group-item-action bg-dark text-white border-secondary">
+
+                👨‍🎓 Student Dashboard
+
+            </a>
+
+            <a href="{% url 'academics:subject_list' %}"
+               class="list-group-item list-group-item-action bg-dark text-white border-secondary">
+
+                📚 Subjects
+
+            </a>
+
+            <a href="{% url 'quizzes:list' %}"
+               class="list-group-item list-group-item-action bg-dark text-white border-secondary">
+
+                📝 Quizzes
+
+            </a>
+
+            <a href="{% url 'questions:list' %}"
+               class="list-group-item list-group-item-action bg-dark text-white border-secondary">
+
+                ❓ Questions
+
+            </a>
+
+            <a href="{% url 'attempts:quiz_list' %}"
+               class="list-group-item list-group-item-action bg-dark text-white border-secondary">
+
+                ⏱️ Attempts
+
+            </a>
+
+            <a href="{% url 'reports:dashboard' %}"
+               class="list-group-item list-group-item-action bg-dark text-white border-secondary">
+
+                📊 Reports
+
+            </a>
+
+            <a href="{% url 'reports:leaderboard' %}"
+               class="list-group-item list-group-item-action bg-dark text-white border-secondary">
+
+                🏆 Leaderboard
+
+            </a>
+
+            <a href="{% url 'accounts:logout' %}"
+               class="list-group-item list-group-item-action bg-dark text-white border-secondary mt-4">
+
+                🚪 Logout
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- Main Content -->
+    <div class="col-md-9 col-lg-10 p-4 bg-light">
+
+        {% block dashboard_content %}
+        {% endblock %}
+
+    </div>
+
+</div>
+```
+
+</div>
+
+{% endblock %}
