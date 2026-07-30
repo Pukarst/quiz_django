@@ -50,6 +50,19 @@ def report_dashboard(request):
         "-start_time"
     )[:10]
 
+    # ---------------------------
+    # Chart data
+    # ---------------------------
+
+    chart_labels = []
+    chart_scores = []
+
+    for attempt in recent_attempts:
+        chart_labels.append(
+            attempt.quiz.title
+        )
+        chart_scores.append(attempt.score)
+
     context = {
         "total_attempts": total_attempts,
         "total_students": total_students,
@@ -60,6 +73,8 @@ def report_dashboard(request):
         "pass_count": pass_count,
         "fail_count": fail_count,
         "recent_attempts": recent_attempts,
+        "chart_labels": chart_labels,
+        "chart_scores": chart_scores,
     }
 
     return render(

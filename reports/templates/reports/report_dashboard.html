@@ -11,93 +11,216 @@ Reports Dashboard
 ```
 <div class="d-flex justify-content-between align-items-center mb-4">
 
-    <h2>📊 Reports & Analytics</h2>
+    <div>
+        <h2>📊 Reports & Analytics</h2>
+        <p class="text-muted mb-0">
+            Teacher analytics dashboard
+        </p>
+    </div>
+
+    <a href="{% url 'reports:leaderboard' %}"
+       class="btn btn-outline-primary">
+
+        🏆 Leaderboard
+
+    </a>
 
 </div>
+
+
+<!-- =========================
+     Statistics Cards
+========================== -->
 
 <div class="row g-4 mb-5">
 
     <div class="col-md-3">
-        <div class="card shadow text-center h-100">
+
+        <div class="card shadow text-center h-100 border-0">
+
             <div class="card-body">
                 <h6 class="text-muted">Total Attempts</h6>
-                <h2>{{ total_attempts }}</h2>
+                <h2 class="text-primary">
+                    {{ total_attempts }}
+                </h2>
             </div>
+
         </div>
+
     </div>
 
+
     <div class="col-md-3">
-        <div class="card shadow text-center h-100">
+
+        <div class="card shadow text-center h-100 border-0">
+
             <div class="card-body">
                 <h6 class="text-muted">Students</h6>
-                <h2>{{ total_students }}</h2>
+                <h2 class="text-success">
+                    {{ total_students }}
+                </h2>
             </div>
+
         </div>
+
     </div>
 
+
     <div class="col-md-3">
-        <div class="card shadow text-center h-100">
+
+        <div class="card shadow text-center h-100 border-0">
+
             <div class="card-body">
                 <h6 class="text-muted">Quizzes</h6>
-                <h2>{{ total_quizzes }}</h2>
+                <h2 class="text-info">
+                    {{ total_quizzes }}
+                </h2>
             </div>
+
         </div>
+
     </div>
 
+
     <div class="col-md-3">
-        <div class="card shadow text-center h-100">
+
+        <div class="card shadow text-center h-100 border-0">
+
             <div class="card-body">
                 <h6 class="text-muted">Average Score</h6>
-                <h2>{{ average_score }}</h2>
+                <h2 class="text-warning">
+                    {{ average_score }}
+                </h2>
             </div>
+
         </div>
+
     </div>
 
 </div>
+
+
+<!-- =========================
+     More Statistics
+========================== -->
 
 <div class="row g-4 mb-5">
 
     <div class="col-md-3">
-        <div class="card shadow text-center h-100">
+
+        <div class="card shadow text-center h-100 border-0">
+
             <div class="card-body">
                 <h6 class="text-muted">Highest Score</h6>
-                <h2 class="text-success">{{ highest_score }}</h2>
+                <h2 class="text-success">
+                    {{ highest_score }}
+                </h2>
             </div>
+
         </div>
+
     </div>
 
+
     <div class="col-md-3">
-        <div class="card shadow text-center h-100">
+
+        <div class="card shadow text-center h-100 border-0">
+
             <div class="card-body">
                 <h6 class="text-muted">Lowest Score</h6>
-                <h2 class="text-danger">{{ lowest_score }}</h2>
+                <h2 class="text-danger">
+                    {{ lowest_score }}
+                </h2>
             </div>
+
         </div>
+
     </div>
 
+
     <div class="col-md-3">
-        <div class="card shadow text-center h-100">
+
+        <div class="card shadow text-center h-100 border-0">
+
             <div class="card-body">
                 <h6 class="text-muted">Passed</h6>
-                <h2 class="text-success">{{ pass_count }}</h2>
+                <h2 class="text-success">
+                    {{ pass_count }}
+                </h2>
             </div>
+
         </div>
+
     </div>
 
+
     <div class="col-md-3">
-        <div class="card shadow text-center h-100">
+
+        <div class="card shadow text-center h-100 border-0">
+
             <div class="card-body">
                 <h6 class="text-muted">Failed</h6>
-                <h2 class="text-danger">{{ fail_count }}</h2>
+                <h2 class="text-danger">
+                    {{ fail_count }}
+                </h2>
             </div>
+
         </div>
+
     </div>
 
 </div>
 
-<div class="card shadow">
 
-    <div class="card-header">
+<!-- =========================
+     Charts Section
+========================== -->
+
+<div class="row g-4 mb-5">
+
+    <div class="col-lg-6">
+
+        <div class="card shadow border-0 h-100">
+
+            <div class="card-header bg-white">
+                <h5 class="mb-0">Pass vs Fail</h5>
+            </div>
+
+            <div class="card-body">
+                <canvas id="passFailChart"></canvas>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-lg-6">
+
+        <div class="card shadow border-0 h-100">
+
+            <div class="card-header bg-white">
+                <h5 class="mb-0">Recent Student Scores</h5>
+            </div>
+
+            <div class="card-body">
+                <canvas id="scoreChart"></canvas>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     Recent Attempts Table
+========================== -->
+
+<div class="card shadow border-0">
+
+    <div class="card-header bg-white">
         <h4 class="mb-0">Recent Attempts</h4>
     </div>
 
@@ -126,13 +249,25 @@ Reports Dashboard
 
                     <tr>
 
-                        <td>{{ attempt.student.username }}</td>
+                        <td>
+                            <strong>
+                                {{ attempt.student.username }}
+                            </strong>
+                        </td>
 
-                        <td>{{ attempt.quiz.title }}</td>
+                        <td>
+                            {{ attempt.quiz.title }}
+                        </td>
 
-                        <td>{{ attempt.score }}</td>
+                        <td>
+                            {{ attempt.score }}
+                        </td>
 
-                        <td>{{ attempt.percentage }}%</td>
+                        <td>
+                            <strong>
+                                {{ attempt.percentage }}%
+                            </strong>
+                        </td>
 
                         <td>
 
@@ -168,8 +303,10 @@ Reports Dashboard
 
         {% else %}
 
-        <div class="alert alert-info">
-            No attempts found.
+        <div class="alert alert-info text-center mb-0">
+
+            No quiz attempts found.
+
         </div>
 
         {% endif %}
@@ -180,5 +317,95 @@ Reports Dashboard
 ```
 
 </div>
+
+<!-- =========================
+     Chart.js CDN
+========================== -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+    // -------------------------
+    // Pass vs Fail Pie Chart
+    // -------------------------
+
+    const pieCtx = document
+        .getElementById('passFailChart')
+        .getContext('2d');
+
+    new Chart(pieCtx, {
+        type: 'pie',
+        data: {
+            labels: ['Passed', 'Failed'],
+            datasets: [{
+                data: [
+                    {{ pass_count }},
+                    {{ fail_count }}
+                ],
+                backgroundColor: [
+                    '#198754',
+                    '#dc3545'
+                ],
+                borderWidth: 2
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: 'bottom'
+                }
+            }
+        }
+    });
+
+
+    // -------------------------
+    // Recent Scores Bar Chart
+    // -------------------------
+
+    const barCtx = document
+        .getElementById('scoreChart')
+        .getContext('2d');
+
+    new Chart(barCtx, {
+        type: 'bar',
+        data: {
+            labels: [
+                {% for label in chart_labels %}
+                    '{{ label }}',
+                {% endfor %}
+            ],
+            datasets: [{
+                label: 'Score',
+                data: [
+                    {% for score in chart_scores %}
+                        {{ score }},
+                    {% endfor %}
+                ],
+                backgroundColor: '#0d6efd',
+                borderRadius: 8
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        precision: 0
+                    }
+                }
+            },
+            plugins: {
+                legend: {
+                    display: false
+                }
+            }
+        }
+    });
+
+</script>
 
 {% endblock %}
