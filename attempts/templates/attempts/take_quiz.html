@@ -1,3 +1,4 @@
+```django
 {% extends "base.html" %}
 
 {% block title %}
@@ -8,39 +9,46 @@ Take Quiz
 
 <div class="container mt-5">
 
-    <!-- Timer -->
-    <div class="alert alert-warning d-flex justify-content-between align-items-center shadow-sm">
+    <div class="card shadow-lg border-0">
 
-        <strong>
-            ⏱ Time Remaining
-        </strong>
+        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
 
-        <h4 id="timer" class="mb-0 text-danger fw-bold">
-            00:00
-        </h4>
+            <div>
+                <h2 class="mb-1">
+                    {{ attempt.quiz.title }}
+                </h2>
 
-    </div>
+                <p class="mb-0 text-light">
+                    {{ attempt.quiz.description }}
+                </p>
+            </div>
 
-    <div class="card shadow">
+            <div class="text-end">
+                <div class="fw-bold">⏰ Time Remaining</div>
 
-        <div class="card-header">
-
-            <h2 class="mb-0">
-                {{ attempt.quiz.title }}
-            </h2>
-
-            <p class="text-muted mb-0">
-                {{ attempt.quiz.description }}
-            </p>
-
-            <small class="text-muted">
-                Duration:
-                <strong>{{ duration }} minute{{ duration|pluralize }}</strong>
-            </small>
+                <div id="timer" class="fs-3 fw-bold">
+                    Loading...
+                </div>
+            </div>
 
         </div>
 
+
         <div class="card-body">
+
+            <div class="alert alert-warning d-flex justify-content-between align-items-center">
+
+                <div>
+                    <strong>Quiz Duration:</strong>
+                    {{ attempt.quiz.duration }} minute{{ attempt.quiz.duration|pluralize }}
+                </div>
+
+                <div class="text-danger fw-bold">
+                    The quiz will be submitted automatically when the timer reaches 0.
+                </div>
+
+            </div>
+
 
             <form method="post" id="quizForm">
 
@@ -48,19 +56,29 @@ Take Quiz
 
                 {% for question in questions %}
 
-                <div class="mb-5">
+                <div class="mb-5 p-4 border rounded bg-light">
 
-                    <h5>
-                        Question {{ forloop.counter }}
-                    </h5>
+                    <div class="d-flex justify-content-between align-items-start mb-3">
 
-                    <p class="fw-bold">
+                        <h5 class="mb-0 fw-bold">
+                            Question {{ forloop.counter }}
+                        </h5>
+
+                        <span class="badge bg-primary fs-6">
+                            {{ question.marks }} mark{{ question.marks|pluralize }}
+                        </span>
+
+                    </div>
+
+
+                    <p class="fw-semibold fs-5 mb-4">
                         {{ question.question_text }}
                     </p>
 
+
                     {% for choice in question.choices.all %}
 
-                    <div class="form-check">
+                    <div class="form-check mb-3">
 
                         <input
                             class="form-check-input"
@@ -71,7 +89,7 @@ Take Quiz
                         >
 
                         <label
-                            class="form-check-label"
+                            class="form-check-label ms-2"
                             for="choice{{ choice.id }}"
                         >
                             {{ choice.choice_text }}
@@ -83,25 +101,24 @@ Take Quiz
 
                 </div>
 
-                <hr>
-
                 {% empty %}
 
-                <div class="alert alert-warning">
+                <div class="alert alert-warning text-center">
                     No questions found for this quiz.
                 </div>
 
                 {% endfor %}
 
+
                 {% if questions %}
 
-                <div class="text-end">
+                <div class="text-end mt-4">
 
                     <button
                         type="submit"
-                        class="btn btn-primary btn-lg"
+                        class="btn btn-success btn-lg px-5 py-2 shadow-sm"
                     >
-                        Submit Quiz
+                        ✅ Submit Quiz
                     </button>
 
                 </div>
@@ -116,42 +133,72 @@ Take Quiz
 
 </div>
 
+
 <script>
 
-let totalSeconds = {{ remaining_seconds }};
+    // ========================================
+    // Countdown Timer
+    // ========================================
 
-const timer = document.getElementById("timer");
+    let timeLeft = {{ attempt.quiz.duration }} * 60;
 
-const form = document.getElementById("quizForm");
+    const timerElement = document.getElementById("timer");
 
-function updateTimer() {
+    function updateTimer() {
 
-    const minutes = Math.floor(totalSeconds / 60);
+        const minutes = Math.floor(timeLeft / 60);
 
-    const seconds = totalSeconds % 60;
+        const seconds = timeLeft % 60;
 
-    timer.textContent =
-        String(minutes).padStart(2, "0") +
-        ":" +
-        String(seconds).padStart(2, "0");
+        timerElement.innerText =
+            `${minutes}:${seconds.toString().padStart(2, '0')}`;
 
-    if (totalSeconds <= 0) {
+        // Change timer color when less than 1 minute remains
+        if (timeLeft <= 60) {
 
-        alert("Time is up! Your quiz will now be submitted.");
+            timerElement.classList.remove("text-white");
 
-        form.submit();
+            timerElement.classList.add("text-warning");
+        }
 
-        return;
+        // Auto-submit when time finishes
+        if (timeLeft <= 0) {
+
+            clearInterval(timerInterval);
+
+            alert("⏰ Time is up! Your quiz will be submitted automatically.");
+
+            document.getElementById("quizForm").submit();
+
+            return;
+        }
+
+        timeLeft--;
     }
 
-    totalSeconds--;
+    // Run immediately
+    updateTimer();
 
-}
+    // Update every second
+    const timerInterval = setInterval(updateTimer, 1000);
 
-updateTimer();
 
-setInterval(updateTimer, 1000);
+    // ========================================
+    // Warn before leaving the page
+    // ========================================
+
+    window.addEventListener("beforeunload", function (e) {
+
+        if (timeLeft > 0) {
+
+            e.preventDefault();
+
+            e.returnValue =
+                "You have an unfinished quiz. Are you sure you want to leave?";
+        }
+    });
 
 </script>
 
 {% endblock %}
+```
