@@ -1,3 +1,6 @@
+# templates/dashboard/student_dashboard.html
+
+```django
 {% extends "dashboard/layout.html" %}
 
 {% block title %}
@@ -6,150 +9,147 @@ Student Dashboard
 
 {% block dashboard_content %}
 
-<div class="container mt-5">
+<div class="d-flex justify-content-between align-items-center mb-4">
 
-<h2 class="mb-4">
-    🎓 Student Dashboard
-</h2>
+    <div>
+        <h2 class="fw-bold mb-1">🎓 Student Dashboard</h2>
+        <p class="text-muted mb-0">
+            Welcome back, {{ request.user.username }}
+        </p>
+    </div>
 
-<div class="row g-4 mb-4">
+    <a href="{% url 'attempts:quiz_list' %}"
+       class="btn btn-primary shadow-sm">
+        📝 Take Quiz
+    </a>
 
-    <div class="col-md-3">
+</div>
 
-        <div class="card shadow text-center h-100">
 
-            <div class="card-body">
+<!-- Statistics Cards -->
+<div class="row g-4 mb-5">
 
-                <h6 class="text-muted">Total Attempts</h6>
-
-                <h2 class="text-primary">
+    <div class="col-md-6 col-xl-3">
+        <div class="card border-0 shadow-sm bg-primary text-white h-100">
+            <div class="card-body text-center">
+                <div class="fs-1 mb-2">📝</div>
+                <h6 class="text-white-50">Total Attempts</h6>
+                <h2 class="fw-bold mb-0">
                     {{ total_attempts }}
                 </h2>
-
             </div>
-
         </div>
-
     </div>
 
-
-    <div class="col-md-3">
-
-        <div class="card shadow text-center h-100">
-
-            <div class="card-body">
-
-                <h6 class="text-muted">Passed</h6>
-
-                <h2 class="text-success">
+    <div class="col-md-6 col-xl-3">
+        <div class="card border-0 shadow-sm bg-success text-white h-100">
+            <div class="card-body text-center">
+                <div class="fs-1 mb-2">✅</div>
+                <h6 class="text-white-50">Passed</h6>
+                <h2 class="fw-bold mb-0">
                     {{ passed_count }}
                 </h2>
-
             </div>
-
         </div>
-
     </div>
 
-
-    <div class="col-md-3">
-
-        <div class="card shadow text-center h-100">
-
-            <div class="card-body">
-
-                <h6 class="text-muted">Failed</h6>
-
-                <h2 class="text-danger">
+    <div class="col-md-6 col-xl-3">
+        <div class="card border-0 shadow-sm bg-danger text-white h-100">
+            <div class="card-body text-center">
+                <div class="fs-1 mb-2">❌</div>
+                <h6 class="text-white-50">Failed</h6>
+                <h2 class="fw-bold mb-0">
                     {{ failed_count }}
                 </h2>
-
             </div>
-
         </div>
-
     </div>
 
-
-    <div class="col-md-3">
-
-        <div class="card shadow text-center h-100">
-
-            <div class="card-body">
-
-                <h6 class="text-muted">Average Score</h6>
-
-                <h2 class="text-warning">
+    <div class="col-md-6 col-xl-3">
+        <div class="card border-0 shadow-sm bg-info text-white h-100">
+            <div class="card-body text-center">
+                <div class="fs-1 mb-2">📊</div>
+                <h6 class="text-white-50">Average Score</h6>
+                <h2 class="fw-bold mb-0">
                     {{ average_score }}
                 </h2>
-
             </div>
-
         </div>
-
     </div>
 
 </div>
 
 
-<div class="card shadow">
+<!-- Recent Attempts -->
+<div class="card border-0 shadow-sm mb-5">
 
-    <div class="card-header">
-
-        <h5 class="mb-0">Recent Attempts</h5>
-
+    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <h5 class="mb-0 fw-bold">📚 Recent Quiz Attempts</h5>
     </div>
 
     <div class="card-body">
 
         {% if recent_attempts %}
 
-        <table class="table table-hover">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
 
-            <thead class="table-dark">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Quiz</th>
+                        <th>Score</th>
+                        <th>Percentage</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
 
-                <tr>
+                <tbody>
 
-                    <th>Quiz</th>
-                    <th>Score</th>
-                    <th>Percentage</th>
+                    {% for attempt in recent_attempts %}
 
-                </tr>
+                    <tr>
+                        <td class="fw-medium">
+                            {{ attempt.quiz.title }}
+                        </td>
 
-            </thead>
+                        <td>
+                            {{ attempt.score }}
+                        </td>
 
-            <tbody>
+                        <td>
+                            {{ attempt.percentage }}%
+                        </td>
 
-                {% for attempt in recent_attempts %}
+                        <td>
 
-                <tr>
+                            {% if attempt.score >= attempt.quiz.passing_marks %}
 
-                    <td>
-                        {{ attempt.quiz.title }}
-                    </td>
+                            <span class="badge bg-success">
+                                Passed
+                            </span>
 
-                    <td>
-                        {{ attempt.score }}
-                    </td>
+                            {% else %}
 
-                    <td>
-                        {{ attempt.percentage }}%
-                    </td>
+                            <span class="badge bg-danger">
+                                Failed
+                            </span>
 
-                </tr>
+                            {% endif %}
 
-                {% endfor %}
+                        </td>
+                    </tr>
 
-            </tbody>
+                    {% endfor %}
 
-        </table>
+                </tbody>
+
+            </table>
+        </div>
 
         {% else %}
 
-        <div class="alert alert-info mb-0">
-
-            No quiz attempts yet.
-
+        <div class="alert alert-info text-center mb-0">
+            You have not attempted any quizzes yet.
         </div>
 
         {% endif %}
@@ -158,8 +158,9 @@ Student Dashboard
 
 </div>
 
-</div>
-<div class="card shadow-sm border-0 mt-5">
+
+<!-- Performance Chart -->
+<div class="card border-0 shadow-sm">
 
     <div class="card-header bg-white">
         <h5 class="mb-0 fw-bold">📈 Performance Overview</h5>
@@ -215,4 +216,6 @@ Student Dashboard
     });
 
 </script>
+
 {% endblock dashboard_content %}
+```

@@ -117,7 +117,7 @@ def student_dashboard(request):
     failed_count = total_attempts - passed_count
 
     average_score = (
-        attempts.aggregate(Avg("score"))["score_avg"]
+        attempts.aggregate(Avg("score"))["score__avg"]
         or 0
     )
 
