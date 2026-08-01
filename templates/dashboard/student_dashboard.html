@@ -8,7 +8,6 @@ Student Dashboard
 
 <div class="container mt-5">
 
-```
 <h2 class="mb-4">
     🎓 Student Dashboard
 </h2>
@@ -158,8 +157,62 @@ Student Dashboard
     </div>
 
 </div>
-```
+
+</div>
+<div class="card shadow-sm border-0 mt-5">
+
+    <div class="card-header bg-white">
+        <h5 class="mb-0 fw-bold">📈 Performance Overview</h5>
+    </div>
+
+    <div class="card-body">
+        <canvas id="scoreChart" height="100"></canvas>
+    </div>
 
 </div>
 
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+    const ctx = document.getElementById('scoreChart');
+
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: [
+                {% for attempt in recent_attempts reversed %}
+                    '{{ attempt.quiz.title }}',
+                {% endfor %}
+            ],
+            datasets: [{
+                label: 'Score',
+                data: [
+                    {% for attempt in recent_attempts reversed %}
+                        {{ attempt.score }},
+                    {% endfor %}
+                ],
+                borderColor: '#2563eb',
+                backgroundColor: 'rgba(37, 99, 235, 0.1)',
+                tension: 0.4,
+                fill: true
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    display: true
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+
+</script>
 {% endblock dashboard_content %}
