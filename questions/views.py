@@ -1,6 +1,8 @@
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, redirect, render
+from accounts.decorators import teacher_required
+
 
 from .forms import QuestionForm, ChoiceForm
 from .models import Question, Choice
@@ -11,6 +13,7 @@ from .models import Question, Choice
 # --------------------------------------------------
 
 @login_required
+@teacher_required
 def question_list(request):
     questions = (
         Question.objects
@@ -28,6 +31,7 @@ def question_list(request):
 
 
 @login_required
+@teacher_required
 def question_create(request):
     if request.method == "POST":
 
@@ -60,6 +64,7 @@ def question_create(request):
 
 
 @login_required
+@teacher_required
 def question_update(request, pk):
     question = get_object_or_404(Question, pk=pk)
 
@@ -91,6 +96,7 @@ def question_update(request, pk):
 
 
 @login_required
+@teacher_required
 def question_delete(request, pk):
     question = get_object_or_404(Question, pk=pk)
 
@@ -118,6 +124,7 @@ def question_delete(request, pk):
 # --------------------------------------------------
 
 @login_required
+@teacher_required
 def choice_list(request, question_id):
     question = get_object_or_404(Question, pk=question_id)
 
@@ -134,6 +141,7 @@ def choice_list(request, question_id):
 
 
 @login_required
+@teacher_required
 def choice_create(request, question_id):
     question = get_object_or_404(Question, pk=question_id)
 
@@ -173,6 +181,7 @@ def choice_create(request, question_id):
 
 
 @login_required
+@teacher_required
 def choice_update(request, pk):
     choice = get_object_or_404(Choice, pk=pk)
 
@@ -208,6 +217,7 @@ def choice_update(request, pk):
 
 
 @login_required
+@teacher_required
 def choice_delete(request, pk):
     choice = get_object_or_404(Choice, pk=pk)
 

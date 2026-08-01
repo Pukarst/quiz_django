@@ -1,12 +1,14 @@
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import redirect, render
+from accounts.decorators import teacher_required
 
 from .forms import QuizForm
 from .models import Quiz
 
 
 @login_required
+@teacher_required
 def quiz_list(request):
     """
     Display all quizzes.
@@ -27,6 +29,7 @@ def quiz_list(request):
 
 
 @login_required
+@teacher_required
 def quiz_create(request):
     """
     Create a new quiz.

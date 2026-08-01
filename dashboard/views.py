@@ -1,6 +1,9 @@
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import render
 
+from accounts.decorators import teacher_required, student_required
+from django.db.models import Avg
+
 from academics.models import Subject
 from attempts.models import Attempt
 from questions.models import Question
@@ -25,6 +28,7 @@ def home(request):
 # ========================================
 
 @login_required
+@teacher_required
 def teacher_dashboard(request):
     """
     Teacher Dashboard
@@ -89,6 +93,7 @@ def teacher_dashboard(request):
 # ========================================
 
 @login_required
+@student_required
 def student_dashboard(request):
     """
     Student Dashboard
@@ -112,9 +117,8 @@ def student_dashboard(request):
     failed_count = total_attempts - passed_count
 
     average_score = (
-        sum(attempt.score for attempt in attempts) / total_attempts
-        if total_attempts > 0
-        else 0
+        attempts.aggregate(Avg("score"))["score_avg"]
+        or 0
     )
 
     recent_attempts = attempts[:5]

@@ -1,6 +1,8 @@
 from django.contrib.auth.decorators import login_required
 from django.db.models import Avg, Max, Min
 from django.shortcuts import render
+from accounts.decorators import teacher_required
+
 
 from attempts.models import Attempt
 from quizzes.models import Quiz
@@ -8,6 +10,7 @@ from accounts.models import User
 
 
 @login_required
+@teacher_required
 def report_dashboard(request):
     """
     Main analytics dashboard for teachers/admins.
