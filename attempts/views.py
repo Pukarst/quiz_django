@@ -1,15 +1,22 @@
+## `attempts/views.py`
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 
+from accounts.decorators import student_required
 from quizzes.models import Quiz
 from questions.models import Choice
 from .models import Attempt, StudentAnswer
 
 
+# ========================================
+# Quiz List
+# ========================================
+
 @login_required
-def quiz_list(request,attempt_id):
+@student_required
+def quiz_list(request):
     """
     Display all published quizzes.
     """
@@ -29,13 +36,18 @@ def quiz_list(request,attempt_id):
     )
 
 
+# ========================================
+# Start Quiz
+# ========================================
+
 @login_required
+@student_required
 def start_quiz(request, quiz_id):
     """
-    Start a quiz.
+    Start a quiz for the logged-in student.
 
-    If an unfinished attempt exists,
-    continue it instead of creating a new one.
+    - Prevent multiple submitted attempts.
+    - Continue unfinished attempt if it exists.
     """
 
     quiz = get_object_or_404(
@@ -44,12 +56,33 @@ def start_quiz(request, quiz_id):
         is_published=True,
     )
 
+    # Check if already submitted
+    submitted_attempt = Attempt.objects.filter(
+        student=request.user,
+        quiz=quiz,
+        status=Attempt.Status.SUBMITTED,
+    ).first()
+
+    if submitted_attempt:
+
+        messages.warning(
+            request,
+            "You have already completed this quiz."
+        )
+
+        return redirect(
+            "attempts:result",
+            attempt_id=submitted_attempt.id,
+        )
+
+    # Continue unfinished attempt if it exists
     attempt = Attempt.objects.filter(
         student=request.user,
         quiz=quiz,
         status=Attempt.Status.IN_PROGRESS,
     ).first()
 
+    # Create a new attempt if none exists
     if not attempt:
 
         attempt = Attempt.objects.create(
@@ -63,10 +96,16 @@ def start_quiz(request, quiz_id):
     )
 
 
+# ========================================
+# Take Quiz
+# ========================================
+
 @login_required
+@student_required
 def take_quiz(request, attempt_id):
     """
     Display quiz questions and process submission.
+    Includes server-side timer protection.
     """
 
     attempt = get_object_or_404(
@@ -75,12 +114,12 @@ def take_quiz(request, attempt_id):
         student=request.user,
     )
 
-    # Prevent opening a submitted quiz
+    # Prevent reopening a submitted quiz
     if attempt.status == Attempt.Status.SUBMITTED:
 
         messages.info(
             request,
-            "This quiz has already been submitted.",
+            "This quiz has already been submitted."
         )
 
         return redirect(
@@ -94,9 +133,9 @@ def take_quiz(request, attempt_id):
         .order_by("order")
     )
 
-    # --------------------------------------------------
+    # ========================================
     # Server-side Timer
-    # --------------------------------------------------
+    # ========================================
 
     duration_seconds = attempt.quiz.duration * 60
 
@@ -112,7 +151,7 @@ def take_quiz(request, attempt_id):
         duration_seconds - elapsed_seconds,
     )
 
-    # Time expired
+    # Auto-submit if time expired
     if remaining_seconds == 0:
 
         attempt.status = Attempt.Status.SUBMITTED
@@ -124,7 +163,7 @@ def take_quiz(request, attempt_id):
 
         messages.error(
             request,
-            "Time is up. Your quiz has been submitted automatically.",
+            "Time is up. Your quiz has been submitted automatically."
         )
 
         return redirect(
@@ -132,14 +171,15 @@ def take_quiz(request, attempt_id):
             attempt_id=attempt.id,
         )
 
-    # --------------------------------------------------
+    # ========================================
     # Submit Quiz
-    # --------------------------------------------------
+    # ========================================
 
     if request.method == "POST":
 
         score = 0
 
+        # Remove any previous answers
         StudentAnswer.objects.filter(
             attempt=attempt
         ).delete()
@@ -187,7 +227,7 @@ def take_quiz(request, attempt_id):
                 (score / total_marks) * 100,
                 2,
             )
-            if total_marks
+            if total_marks > 0
             else 0
         )
 
@@ -200,7 +240,7 @@ def take_quiz(request, attempt_id):
 
         messages.success(
             request,
-            "Quiz submitted successfully.",
+            "Quiz submitted successfully."
         )
 
         return redirect(
@@ -219,8 +259,13 @@ def take_quiz(request, attempt_id):
     )
 
 
+# ========================================
+# Quiz Result
+# ========================================
+
 @login_required
-def quiz_result(request):
+@student_required
+def quiz_result(request, attempt_id):
     """
     Display the result of a quiz attempt.
     """
@@ -271,3 +316,4 @@ def quiz_result(request):
             "total_questions": total_questions,
         },
     )
+
